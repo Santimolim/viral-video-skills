@@ -52,7 +52,7 @@ captions on, duration = asked (else 40 s; refs run 48–99 s), CTA = share-to-a-
 ## Style knowledge (load only what the job needs)
 - `references/REFERENCE_STYLE_BIBLE.md` — the visual language (caption system, colour, motion, pacing, hooks, anti-patterns). Read §1, §5, §9–12, §16–17, §20 for every video.
 - `references/styles/F1-nocturne.md` (science/space/tech/geo) · `F2-golden-parable.md` (psychology/philosophy/stories) · `F3-stage-object.md` (tutorials/rankings) · `F4-bright-studio.md` (marketing/social psych) · `F5-spotlight-arena.md` (sports/rankings/versus/counts). Read §0 of the bible first (batch-2 lessons: one continuous lit 3D stage, few cuts, glossy hero objects, physical data).
-- `references/REFERENCE_LINKS.md` — the list of ALL references (R01–R20) with topic and family (links kept private in the public repo); ★ marks the user's favourites (R16–R20). Bible §0b explains why they work: few sets with many states, light carries the meaning, every number is a gauge in the set, one metaphor per sentence, identity CTA. Read §0b before every storyboard.
+- `references/REFERENCE_LINKS.md` — the links of ALL references (R01–R20), with account, topic and family; ★ marks the user's favourites (R16–R20). Bible §0b explains why they work: few sets with many states, light carries the meaning, every number is a gauge in the set, one metaphor per sentence, identity CTA. Read §0b before every storyboard.
 - `references/patterns.md` — 15 reusable shot recipes (globe+pins, ruler, card-grid ratio, scale comparison, silhouette parable…).
 - `research/` — evidence (inventory of the 13 refs, measurements). Only needed to extend or challenge the rules.
 

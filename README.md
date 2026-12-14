@@ -14,6 +14,7 @@ Claude Code las detecta solas. Requisitos de `viral-video-engine`: Node 20+, Pyt
 Ver `viral-video-engine/docs/` para instalación y problemas comunes.
 
 ## Referencias
-El estilo se aprendió estudiando 20 reels públicos. Aquí solo hay mediciones y notas propias: ni los videos, ni sus
-links, ni los nombres de los creadores se publican. Las skills prohíben copiar guiones, arte, logos o marcas de agua de
-las referencias.
+El estilo se aprendió estudiando 20 reels públicos. La lista completa con los links está en
+[`viral-video-engine/references/REFERENCE_LINKS.md`](viral-video-engine/references/REFERENCE_LINKS.md)
+(★ = favoritos). Aquí solo hay links, mediciones y notas propias: los videos no se incluyen, y las skills prohíben
+copiar guiones, arte, logos o marcas de agua de las referencias.
