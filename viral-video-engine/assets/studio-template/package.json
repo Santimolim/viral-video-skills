@@ -1,0 +1,26 @@
+{
+  "name": "vve-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VIRAL VIDEO ENGINE studio: shared kit + one folder per video (src/videos/<slug>)",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.445",
+    "@remotion/google-fonts": "4.0.445",
+    "d3-geo": "3.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.445",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.0",
+    "@types/react": "19.2.7",
+    "@types/topojson-client": "3.1.5",
+    "typescript": "5.9.3"
+  }
+}

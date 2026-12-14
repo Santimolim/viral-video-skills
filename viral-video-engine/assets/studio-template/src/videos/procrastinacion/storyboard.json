@@ -1,0 +1,419 @@
+{
+ "meta": {
+  "slug": "procrastinacion",
+  "title": "¿Por qué procrastinamos?",
+  "style": "golden",
+  "lang": "es",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": "procrastinacion/mix.wav",
+  "tail": 1.2
+ },
+ "captions": {
+  "highlights": [
+   "@pereza",
+   "@emocion",
+   "@alivio",
+   "@celular",
+   "@futuro",
+   "@persona",
+   "@extrano",
+   "@amenaza",
+   "@cinco",
+   "@perdonate",
+   "@menos",
+   "@manana"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "from": 0,
+   "component": "Plate",
+   "props": {
+    "variant": "hook",
+    "svgComponent": "Hilltop"
+   },
+   "elements": [
+    {
+     "type": "StrikeWord",
+     "in": 0.2,
+     "props": {
+      "text": "PEREZA",
+      "strikeAt": "@no",
+      "x": 0.5,
+      "y": 0.38,
+      "size": 120
+     }
+    }
+   ],
+   "camera": {
+    "preset": "none"
+   },
+   "note": "Procrastinar no es pereza. — opening reveal pull-back, PEREZA struck through on 'no'"
+  },
+  {
+   "id": "s02_mind",
+   "from": "w4",
+   "component": "Plate",
+   "props": {
+    "fleeAt": "@huyendo",
+    "stormAt": "@emocion-0.15",
+    "svgComponent": "MindHead"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "note": "Es tu cerebro huyendo de una emoción.",
+   "elements": []
+  },
+  {
+   "id": "s03_triggers",
+   "from": "w11",
+   "component": "Plate",
+   "props": {
+    "variant": "hook",
+    "svgComponent": "Hilltop"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "@ansiedad-0.05",
+     "props": {
+      "text": "ANSIEDAD",
+      "x": 0.3,
+      "y": 0.34,
+      "size": 40,
+      "border": "#B26BFF",
+      "upper": true
+     }
+    },
+    {
+     "type": "Pill",
+     "in": "@aburrimiento-0.05",
+     "props": {
+      "text": "ABURRIMIENTO",
+      "x": 0.62,
+      "y": 0.41,
+      "size": 40,
+      "border": "#B26BFF",
+      "upper": true
+     }
+    },
+    {
+     "type": "Pill",
+     "in": "@miedo-0.05",
+     "props": {
+      "text": "MIEDO A FALLAR",
+      "x": 0.36,
+      "y": 0.48,
+      "size": 40,
+      "border": "#B26BFF",
+      "upper": true
+     }
+    },
+    {
+     "type": "Pill",
+     "in": "@alivio-0.05",
+     "props": {
+      "text": "BUSCA ALIVIO",
+      "x": 0.5,
+      "y": 0.575,
+      "size": 44,
+      "border": "#FFC56B",
+      "upper": true,
+      "icon": "⚡"
+     }
+    }
+   ],
+   "note": "Cuando una tarea te da ansiedad, aburrimiento o miedo a hacerlo mal, tu cerebro busca alivio. Ya."
+  },
+  {
+   "id": "s04_phone",
+   "from": "w28",
+   "component": "Plate",
+   "props": {
+    "phoneAt": "@alivio#2",
+    "svgComponent": "Temptation"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "note": "Y el alivio está a un toque: el celular.",
+   "elements": []
+  },
+  {
+   "id": "s05_future",
+   "from": "w37",
+   "component": "Plate",
+   "props": {
+    "mode": "meet",
+    "futureAt": "@futuro-0.2",
+    "svgComponent": "CityFuture"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "w40",
+     "props": {
+      "text": "TÚ",
+      "x": 0.29,
+      "y": 0.845,
+      "size": 34
+     }
+    },
+    {
+     "type": "Pill",
+     "in": "@futuro",
+     "props": {
+      "text": "¿TÚ?",
+      "x": 0.72,
+      "y": 0.845,
+      "size": 34,
+      "border": "#B26BFF"
+     }
+    }
+   ],
+   "note": "Lo raro es tu yo del futuro."
+  },
+  {
+   "id": "s06_scan",
+   "from": "w44",
+   "component": "Plate",
+   "props": {
+    "at1": "@escaneres",
+    "at2": "@diez",
+    "at3": "@otra",
+    "eqAt": "@parece",
+    "svgComponent": "BrainCompare"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "TechLabel",
+     "in": "@escaneres",
+     "props": {
+      "text": "Escáner cerebral (fMRI)",
+      "x": 0.5,
+      "y": 0.475,
+      "size": 26
+     }
+    },
+    {
+     "type": "NumberChip",
+     "in": "@diez-0.05",
+     "out": "@otra",
+     "props": {
+      "value": 10,
+      "from": 0,
+      "unit": "años",
+      "x": 0.5,
+      "y": 0.74,
+      "size": 96,
+      "countDur": 0.5
+     }
+    },
+    {
+     "type": "TechLabel",
+     "in": "@otra",
+     "props": {
+      "text": "Hershfield et al. · 2009",
+      "x": 0.5,
+      "y": 0.82,
+      "size": 24
+     }
+    }
+   ],
+   "note": "En escáneres cerebrales, pensar en ti dentro de diez años se parece más a pensar en otra persona."
+  },
+  {
+   "id": "s07_handoff",
+   "from": "w62",
+   "component": "Plate",
+   "props": {
+    "mode": "give",
+    "futureAt": 0,
+    "giveAt": "@dejas",
+    "arriveAt": "@extrano",
+    "svgComponent": "CityFuture"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "IconPop",
+     "in": "@extrano",
+     "props": {
+      "icon": "❓",
+      "x": 0.72,
+      "y": 0.5,
+      "size": 96
+     }
+    }
+   ],
+   "note": "Así que le dejas la tarea… a un extraño."
+  },
+  {
+   "id": "s08_truco",
+   "from": "w71",
+   "component": "Plate",
+   "props": {
+    "variant": "truco",
+    "goldAt": "@amenaza",
+    "cloudOutAt": "@bajar",
+    "svgComponent": "Hilltop"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "NumberChip",
+     "in": "@cinco-0.05",
+     "props": {
+      "value": 5,
+      "from": 0,
+      "unit": "min",
+      "x": 0.5,
+      "y": 0.37,
+      "size": 120,
+      "countDur": 0.45
+     }
+    },
+    {
+     "type": "Pill",
+     "in": "@nada",
+     "props": {
+      "text": "NADA MÁS",
+      "x": 0.5,
+      "y": 0.47,
+      "size": 34,
+      "upper": true
+     }
+    }
+   ],
+   "note": "El truco no es más disciplina. Es bajar la amenaza: cinco minutos, nada más."
+  },
+  {
+   "id": "s09_forgive",
+   "from": "w85",
+   "component": "Plate",
+   "props": {
+    "standAt": "@perdonate",
+    "svgComponent": "Forgive"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "note": "Y si fallas, perdónate.",
+   "elements": []
+  },
+  {
+   "id": "s10_study",
+   "from": "w89",
+   "component": "Plate",
+   "transition": "cut",
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "@estudio",
+     "props": {
+      "text": "Universitarios · 2 exámenes",
+      "icon": "📝",
+      "x": 0.5,
+      "y": 0.33,
+      "size": 36
+     }
+    },
+    {
+     "type": "TechLabel",
+     "in": "@universitarios",
+     "props": {
+      "text": "Procrastinación en el examen siguiente",
+      "x": 0.5,
+      "y": 0.415,
+      "size": 28
+     }
+    },
+    {
+     "type": "Bars",
+     "in": "@universitarios",
+     "props": {
+      "x": 0.5,
+      "y": 0.55,
+      "w": 900,
+      "barH": 96,
+      "items": [
+       {
+        "label": "No se perdonaron",
+        "value": 1.0,
+        "color": "linear-gradient(90deg,#7C3AED,#B26BFF)",
+        "at": "@procrastinaron"
+       },
+       {
+        "label": "Se perdonaron",
+        "value": 0.62,
+        "at": "@menos"
+       }
+      ]
+     }
+    },
+    {
+     "type": "TechLabel",
+     "in": "@menos",
+     "props": {
+      "text": "Esquema, no a escala · Wohl, Pychyl y Bennett 2010",
+      "x": 0.5,
+      "y": 0.69,
+      "size": 21,
+      "color": "rgba(255,255,255,.6)"
+     }
+    }
+   ],
+   "note": "En un estudio, los universitarios que se perdonaron por procrastinar antes de un examen, procrastinaron menos para el siguiente.",
+   "props": {
+    "svgComponent": "StudyBg"
+   }
+  },
+  {
+   "id": "s11_cta",
+   "from": "w108",
+   "component": "Plate",
+   "props": {
+    "variant": "end",
+    "loop": true,
+    "svgComponent": "Hilltop"
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "@Enviaselo",
+     "props": {
+      "text": "Envíaselo",
+      "icon": "📩",
+      "x": 0.5,
+      "y": 0.38,
+      "size": 50
+     }
+    }
+   ],
+   "note": "Envíaselo a quien lo deja todo para mañana. — loop back to the opening set"
+  }
+ ]
+}

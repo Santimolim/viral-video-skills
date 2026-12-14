@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "slug": "_starter-studio",
+  "title": "Título",
+  "style": "studio",
+  "lang": "es",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": "_starter/mix.wav",
+  "tail": 1.2,
+  "_help": "After `vve.py voice SLUG`, look at words.json and set scene `from` to word indices (wN) at sentence starts. See storyboard/storyboard-engine.md."
+ },
+ "captions": {
+  "highlights": [
+   "w3"
+  ],
+  "theme": "light"
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "from": 0,
+   "component": "Room",
+   "props": {},
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "s": 1.3,
+      "y": 60
+     },
+     {
+      "t": 0.6,
+      "s": 1.06
+     },
+     {
+      "t": 1,
+      "s": 1.04
+     }
+    ],
+    "origin": [
+     0.5,
+     0.6
+    ]
+   },
+   "elements": [
+    {
+     "type": "NumberChip",
+     "in": "w3",
+     "props": {
+      "value": 100,
+      "from": 0,
+      "unit": "unidad",
+      "x": 0.5,
+      "y": 0.36,
+      "size": 110
+     }
+    }
+   ],
+   "note": "Hook sentence — replace. Voice + moving scene from frame 0."
+  },
+  {
+   "id": "s02_explain",
+   "from": "w8",
+   "component": "Room",
+   "camera": {
+    "preset": "push",
+    "amount": 0.07,
+    "settle": true
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "w10",
+     "props": {
+      "text": "IDEA CLAVE",
+      "x": 0.5,
+      "y": 0.35,
+      "size": 42,
+      "upper": true
+     }
+    }
+   ],
+   "note": "Explanation beat — add one scene per sentence (every 2–4 s)."
+  },
+  {
+   "id": "s03_cta",
+   "from": "w14",
+   "component": "Room",
+   "props": {
+    "loop": true
+   },
+   "camera": {
+    "preset": "pull",
+    "amount": 0.06
+   },
+   "elements": [
+    {
+     "type": "Pill",
+     "in": "w14",
+     "props": {
+      "text": "Envíaselo",
+      "icon": "📩",
+      "x": 0.5,
+      "y": 0.36,
+      "size": 50
+     }
+    }
+   ],
+   "note": "CTA in the last 3–6 s, loop back to the opening set."
+  }
+ ]
+}

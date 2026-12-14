@@ -1,0 +1,11 @@
+{
+ "errors": [],
+ "warnings": [],
+ "info": [
+  "11 scenes, mean shot 3.5s, 19 storyboard elements",
+  "116 words, 3.12 w/s, 29 caption chunks, duration 38.47s"
+ ],
+ "duration": 38.47,
+ "wps": 3.12,
+ "chunks": 29
+}
