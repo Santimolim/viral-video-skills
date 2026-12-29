@@ -1,6 +1,8 @@
 """Visor — prepare a short-form video for a viewer-retention review.
 
-  python visor_prep.py VIDEO.mp4 --out DIR [--words words.json] [--voice voice.wav] [--script narration.txt]
+  python visor_prep.py VIDEO.mp4 --out DIR [--words words.json] [--voice voice.wav] [--script narration.txt] [--refs REFS_DIR]
+  --refs (default ~/Videos/viral-video-engine/refs_raw): also writes hook_vs_refs.jpg = our 0-3 s next to the 0-3 s of
+  the user's favourite references (R16-R20) at 2 fps, and a hook benchmark block in timeline.md
 
 Writes to DIR:
   hook.jpg          first 3 s at 10 fps (30 tiles, timestamped) — the stop-scroll test
@@ -73,14 +75,29 @@ def pitch_track(x, sr, hop=0.02):
         k = lo + int(np.argmax(ac[lo:hi])); out.append(sr / k if ac[k] > 0.45 else 0.0)
     return np.array(out), hop
 
+FAV = ["R16", "R17", "R18", "R19", "R20"]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video"); ap.add_argument("--out", required=True); ap.add_argument("--words"); ap.add_argument("--voice"); ap.add_argument("--script")
+    ap.add_argument("--refs", default=str(Path.home() / "Videos" / "viral-video-engine" / "refs_raw"))
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     dur = probe(a.video)
     # hook: 0-3 s at 10 fps
     hk = frames(a.video, 10, 216, 384, 0, 3.0)
     sheet(hk, [f"{i / 10:.1f}s" for i in range(len(hk))], 10, out / "hook.jpg")
+    # hook next to the favourites' hooks (0, 0.5 ... 3.0 s); refs are private study material, the sheet stays local
+    rows, labels = [], []
+    ours = frames(a.video, 2, 216, 384, 0, 3.5)[:7]
+    rows += ours; labels += [f"NOSOTROS {i / 2:.1f}s" for i in range(len(ours))]
+    for rid in FAV:
+        rp = Path(a.refs) / f"{rid}.mp4"
+        if rp.exists():
+            fr_ = frames(str(rp), 2, 216, 384, 0, 3.5)[:7]
+            rows += fr_; labels += [f"{rid} {i / 2:.1f}s" for i in range(len(fr_))]
+    if len(rows) > len(ours):
+        sheet(rows, labels, 7, out / "hook_vs_refs.jpg")
     # whole video at 4 fps for metrics, 2 fps for sheets
     fr = frames(a.video, 4, 108, 192)
     arr = [np.asarray(f).astype(np.int16) for f in fr]
@@ -167,6 +184,18 @@ def main():
     L += ["", "## Frases", "| inicio | fin | pal | pal/s | tono (st) | texto |", "|---|---|---|---|---|---|"]
     for r in sent_rows: L.append(f"| {mmss(r['t0'])} | {mmss(r['t1'])} | {r['words']} | {r['wps']} | {r['pitch_st'] if r['pitch_st'] is not None else '–'} | {r['text']} |")
     L += ["", "## Señales automáticas (no son veredictos: el Visor decide)"] + [f"- {mmss(f['t0'])}–{mmss(f['t1'])} **{f['flag']}** — {f['note']}" for f in flags]
+    # hook benchmark against the favourites (measured on their transcripts, criterios.md §1b)
+    if W:
+        first_end = next((i for i, w in enumerate(W) if w["w"].rstrip("»\"'").endswith((".", "?", "!", "…"))), len(W) - 1)
+        q_end = next((W[i]["e"] for i, w in enumerate(W) if "?" in w["w"]), None)
+        n3 = sum(1 for w in W if w["s"] < 3)
+        L += ["", "## Gancho vs favoritos (R16–R20)", "| medida | nosotros | favoritos |", "|---|---|---|",
+              f"| primera palabra | {W[0]['s']:.2f} s | 0,00 s (los 5) |",
+              f"| fin de la 1.ª frase | {W[first_end]['e']:.1f} s ({first_end + 1} pal) | 2,6–5,2 s (9–17 pal) |",
+              f"| la 1.ª frase es pregunta | {'sí' if '?' in W[first_end]['w'] else 'no'} | sí (los 5) |",
+              f"| primera pregunta termina | {'—' if q_end is None else f'{q_end:.1f} s'} | 2,6–5,2 s |",
+              f"| palabras en 0–3 s | {n3} | 9–10 |",
+              "Mira `hook_vs_refs.jpg`: en los favoritos el sujeto (globo, taza, calle con velas) está compuesto y encendido desde el fotograma 0."]
     if a.script and Path(a.script).exists(): L += ["", "## Guion", Path(a.script).read_text(encoding="utf-8")]
     (out / "timeline.md").write_text("\n".join(L), encoding="utf-8")
     print(f"visor prep -> {out} ({len(cuts)} cuts, {len(flags)} flags, {len(list(out.glob('strip_*.jpg')))} strips)")

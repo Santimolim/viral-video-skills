@@ -9,17 +9,17 @@ Extract (infer when absent, write the inference down):
 | Topic / question | the noun phrase of the prompt; rephrase as the viewer's question ("¿Por qué…?") |
 | Objective | explain / tell a story / teach steps / rank / persuade |
 | Audience | general 16–35 mobile viewers, no prior knowledge |
-| Language | language of the prompt; voice accent: Spanish → Latin-American (`es-CO-GonzaloNeural`, alt `es-MX-JorgeNeural`; female `es-CO-SalomeNeural`) |
-| Duration | as asked; else 40 s. Words = seconds × 2.9 (±10 %) |
+| Language | language of the prompt; Spanish → Latin-American. Voice: the user's own take when given (ElevenLabs mp3 → `public/SLUG/voice_user.wav`); placeholder TTS `es-CO-GonzaloNeural` (alt `es-MX-JorgeNeural`; female `es-CO-SalomeNeural`) |
+| Duration | as asked; else 60 s (refs 44–100 s, favourites 52–98 s). Words = seconds × 2.9 (±10 %) |
 | Platform | Reels/TikTok/Shorts → 1080×1920, 30 fps |
 | Tone | curious, confident, warm; never clickbait lies |
 | Main message | one sentence the viewer should repeat |
-| CTA | "Envíaselo a [persona concreta]" unless the user asks for comment/follow |
+| CTA | "Envíaselo a quien [hábito concreto]" + one personal comment question (favourites R17–R19) unless the user asks otherwise |
 Write it to `src/videos/SLUG/brief.md` using `templates/production-brief.md`.
 
 ## 2. Decide (decision engine)
-1. **Style family** — `creative/creative-director.md` §2 table (topic → F1/F2/F3/F4). One family, optionally a second "act" family.
-2. **Technology** — `development/technology-selection.md` (default Remotion kit; three.js / Blender only for true 3D heroes).
+1. **Style family** — `creative/creative-director.md` §2 table (topic → F1–F6). One family, optionally a second "act" family. Then the 3–5 recurring sets and the state change of every sentence (bible §0b).
+2. **Technology** — `development/technology-selection.md` (default: Remotion + kit3d three.js stage; Blender plates only for a photoreal hero; SVG kit as fallback).
 3. **Research depth** — factual claims → `creative/scriptwriting.md` §Facts (web search when available; otherwise only well-established facts, phrased conservatively, flagged in the report).
 4. **Audio** — TTS if online (`vve.py doctor` → network), else recorded voice or captions-only with a clear limitation note.
 
@@ -28,6 +28,8 @@ Write it to `src/videos/SLUG/brief.md` using `templates/production-brief.md`.
 - G2 storyboard: `vve.py validate` PASS (warnings reviewed and either fixed or justified in the log).
 - G3 look: stills sheet reviewed against `quality-control/qc-protocol.md` §3; no item scored "fail".
 - G4 render: `validate_render.py` verdict not FAIL; warnings fixed or justified.
+- G5 style: `vve.py style SLUG` ≥ 80 % vs the favourites (or the gap explained); black_pct ≤ 2.5 %.
+- G6 viewer: the Visor would not swipe before the payoff (hook ≥ 7/10).
 
 ## 4. Error handling
 | Failure | Action |

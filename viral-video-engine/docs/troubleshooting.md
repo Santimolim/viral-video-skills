@@ -41,3 +41,16 @@ triangles with NaN normals that only show from some camera poses. Fix: after the
 zero-length normals with (0,1,0) (see `fiesta/world3d.ts` `map3d`). Keep the `Sanitize` pass
 (`min(max(c,0),48)`) right after the RenderPass, before bloom. Do not rely on `isnan()`, because ANGLE/D3D can compile
 it away. To find the offending mesh, render the frame as a still and bisect by hiding `S.root` children.
+| three.js shadows crushed to pure black, `style_match` black_pct 20–50 % | the grade converted with `pow(1/2.2)` / `pow(2.2)` while the canvas encodes with the piecewise sRGB curve (0.035 → 0.008 on screen) | kit3d `post.ts` uses exact `toSRGB`/`toLin`; never re-introduce the pow round trip (found 2026-12-28 on luz-del-sol) |
+| painted hill/landscape card hides the sky and the sun | card height ≈ 0.34·w and the crest sits at 480/700 of it | `y = crest − 0.234·w` (see `development/kit3d.md`) |
+| sun core / yellow glow turns lime | additive white-yellow + grade saturation | tint `#ffe2c0`, `grade: { sat: 1.15 }` for that shot |
+| count chip clipped while counting | fixed canvas width | `countChip` now sizes to the final value; use `hud: true` |
+| validator: "no visual event for > 4 s" on a 3D video | in-world events live in shot code | list their anchors in the scene `"events"` (also gives each one a soft SFX) |
+| flames, suns, lamps look GREY with lime edges | the first soft shoulder `p/(1+max(p-.78,0)*1.6)` went back down above 0.78: the brighter, the greyer | kit3d `post.ts` uses a monotonic exponential roll-off (0.66 → 0.95), fixed on velitas 2026-12-28; older copies of kit3d need the same line |
+| stills take minutes | `render_stills.mjs` did not pass `gl: "angle"` (config is CLI-only), so WebGL ran on the CPU, one frame at a time | fixed: one bundle, one browser, `STILLS_POOL` tabs (default 3), ~12-23 s per sheet. Never run two copies at once (webpack cache clash) |
+| `validate` rejects `style: "3d"` | missing in `STYLES` | fixed in `validate_storyboard.py` |
+| `vve.py framing` says "No tracked people were found" | people drawn with plain `S.card` | use `person()`/`Figure`, or `S.track(mesh, "name")` for cards that must be readable |
+| `vve.py framing` misses a setup | the camera is a hand-made `if (f > …)` | build it with `cuts([...])` from `kit3d/director`, it exposes the cut frames |
+| candles stand lit in the gaps but not in front of people | flame points are drawn (order 900) before the people cards (1000+) | `candleField(…, { order: 1600 })` |
+| faint words of an old sign on a wall | a texture cache key without one of its options | add the option to the `ctex` key |
+| a bubble flashes and nobody can read it | `out()` shrinks it 6 frames before an already short setup ends | pass `hard = true`, cut a few frames earlier, or share one label across the cut |

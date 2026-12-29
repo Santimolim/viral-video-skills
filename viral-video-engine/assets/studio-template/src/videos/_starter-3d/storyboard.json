@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "slug": "_starter-3d",
+  "title": "Título",
+  "style": "3d",
+  "lang": "es",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": "_starter/mix.wav",
+  "tail": 1.2,
+  "family": "F1",
+  "_help": "One scene = one kit3d shot (props.shot). After `vve.py voice SLUG` set `from` (wN at sentence starts) to the same indices as SHOT_START in shots.ts, list in-shot events as `events`. See development/kit3d.md."
+ },
+ "captions": {
+  "highlights": [
+   "w3"
+  ],
+  "mode": "color",
+  "accent": "#FFD24A"
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "from": 0,
+   "component": "Main",
+   "props": {
+    "shot": 1
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "events": [
+    "w5"
+   ],
+   "elements": []
+  },
+  {
+   "id": "s02_body",
+   "from": "w10",
+   "component": "Main",
+   "props": {
+    "shot": 2
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "events": [
+    "w12",
+    "w16"
+   ],
+   "elements": []
+  },
+  {
+   "id": "s03_loop",
+   "from": "w22",
+   "component": "Main",
+   "props": {
+    "shot": 3,
+    "loop": true
+   },
+   "camera": {
+    "preset": "none"
+   },
+   "events": [
+    "w24",
+    "w28"
+   ],
+   "elements": []
+  }
+ ]
+}

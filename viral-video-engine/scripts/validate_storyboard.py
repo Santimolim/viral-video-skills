@@ -8,9 +8,9 @@ from pathlib import Path
 ELEMENT_TYPES = {"StrikeWord", "NumberChip", "Pill", "TechLabel", "Plaque", "KeyRow", "IconPop", "Pin", "Ruler", "Brackets", "CardGrid", "Bars",
                  "ChoiceList", "BigNumerals", "Glow", "Particles", "Paper", "Phone", "StormCloud", "BrainGlyph", "HeadProfile", "Figure", "Globe",
                  "Moon", "Orbit", "Satellite", "SignalRings", "Sprout"}
-STYLES = {"nocturne", "golden", "stage", "studio"}
+STYLES = {"3d", "nocturne", "golden", "stage", "studio"}
 CAPTION_ZONE = (0.15, 0.285)
-MAX_SHOT = {"nocturne": 12, "golden": 12, "stage": 24, "studio": 26}
+MAX_SHOT = {"3d": 12, "nocturne": 12, "golden": 12, "stage": 24, "studio": 26}
 CTA_RE = re.compile(r"env[ií]a|m[aá]nd[aá]sel|comenta|s[ií]gueme|gu[aá]rd|comp[aá]rt|te leo|dime|elige|share|comment|follow|save", re.I)
 
 
@@ -141,11 +141,16 @@ def main():
                     elif y > 0.88: W.append(f"scene {s['id']} element {j} ({e['type']}) y={y} in bottom platform-UI zone (§4.7)")
                 for txtk in ("text", "label", "value"):
                     if e.get("type") in ("Pill", "NumberChip", "Plaque", "Pin") and isinstance(p.get(txtk), str) and len(p[txtk]) > 28: W.append(f"scene {s['id']} element {j}: {txtk} '{p[txtk][:30]}…' too long for a pill/chip (>28 chars)")
-        # event density (§15): cuts + element entrances
+        # event density (§15): cuts + element entrances + declared in-world events of 3D shots (scene "events": anchors of
+        # light switches, pops, pose changes, camera moves that live in the shot code, e.g. ["w7", "@Viaja", "w30"])
         ev = [t for _, t in sc] + [resolve(e.get("in", s["from"]), words, dur, starts) for s, _ in sc for e in s.get("elements", [])]
+        for s, _ in sc:
+            for x in s.get("events", []) or []:
+                try: ev.append(resolve(x, words, dur, starts))
+                except KeyError as ex: E.append(f"scene {s['id']}: events {ex}")
         ev = sorted(set(round(x, 2) for x in ev)) + [dur]
         gaps = [(ev[i], ev[i + 1]) for i in range(len(ev) - 1) if ev[i + 1] - ev[i] > 4.0]
-        for g in gaps: W.append(f"no visual event between {g[0]:.1f}s and {g[1]:.1f}s (>4 s) — Bible §15 wants one every ~1.5–2.5 s (scene components may animate internally; verify on stills)")
+        for g in gaps: W.append(f"no visual event between {g[0]:.1f}s and {g[1]:.1f}s (>4 s) — Bible §15 wants one every ~1.5–2.5 s (declare in-world events of 3D shots in scene \"events\", or add one)")
         I.append(f"{len(sc)} scenes, mean shot {dur / len(sc):.1f}s, {sum(len(s.get('elements', [])) for s, _ in sc)} storyboard elements")
         if sc[-1][0].get("component") != sc[0][0].get("component") and not sc[-1][0].get("props", {}).get("loop"):
             W.append("ending does not return to the opening set (loop ending, §17) — set props.loop=true if intentionally different")
@@ -163,7 +168,7 @@ def main():
     for k in range(len(st)):
         n = sum(1 for i in hl_idx if bounds[k] <= i < bounds[k + 1])
         if n > 1: W.append(f"caption chunk {k} ('{' '.join(w['w'] for w in words[bounds[k]:bounds[k+1]])}') has {n} highlights (max 1, §5)")
-    if len(hl_idx) < max(2, len(st) // 5): W.append(f"only {len(hl_idx)} keyword highlights for {len(st)} chunks — refs box a keyword in ~1 of 3 chunks (§5)")
+    if len(hl_idx) < max(2, len(st) // 5): W.append(f"only {len(hl_idx)} keyword highlights for {len(st)} chunks — refs mark a keyword in ~1 of 3 chunks (§5)")
     tail_txt = " ".join(w["w"] for w in words if w["s"] > words[-1]["e"] - 7)
     if not CTA_RE.search(tail_txt): W.append("no CTA verb in the last ~7 s (share/comment/follow, §17)")
     I.append(f"{len(words)} words, {wps:.2f} w/s, {len(st)} caption chunks, duration {dur:.2f}s")

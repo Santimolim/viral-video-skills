@@ -82,3 +82,7 @@ Proven on lambada v4 (2026-12-06). Use it when the Visor or a review changes a f
    end. Fix the caption text (whisper spellings, punctuation, «quotes»).
 6. Never overwrite the source voice while iterating: read the old voice from a backup (`out/SLUG/backup_*/`).
 Then run `validate` → `music-edit` → `sfx` → `mix` → stills of the changed seconds → `render`.
+
+## Proofread the transcript
+When the words come from whisper (user voice without script), read the whole text for sense before choosing shot anchors: mishearings are
+burned into the captions and removing a word shifts every later index (velitas: "al anochecer" -> "a la noche ser").

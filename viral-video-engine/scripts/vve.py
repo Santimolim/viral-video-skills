@@ -3,19 +3,24 @@
 
   python vve.py doctor                         inspect environment, print tech recommendation (JSON)
   python vve.py init-studio [--studio DIR]     copy the Remotion studio template and npm install
-  python vve.py new SLUG --style golden        scaffold src/videos/SLUG from the style starter + register it
+  python vve.py new SLUG --style 3d            scaffold src/videos/SLUG from a starter + register it
+                                               (3d = three.js stage, the default look; nocturne|golden|stage|studio = SVG kit)
   python vve.py voice SLUG [--voice es-CO-GonzaloNeural --rate +6%]   narration.txt -> voice.mp3 + words.json
   python vve.py music SLUG [--mood warm|cosmic|stage|bright|none]     original procedural bed -> music.wav
   python vve.py sfx SLUG                       soft pops/whooshes on storyboard events + storyboard "sfx" (gavel, thump,
                                                crackle, horn, sparkle anchored to words) -> sfx.wav
   python vve.py music-edit SLUG                licensed/user song excerpts -> music.wav (music_edit.json: RMS-matched
                                                segments + brake / rewind / speedup / radio / drone effects)
+  python vve.py beats SLUG                     low-end hits of public/SLUG/music.wav -> src/videos/SLUG/beats.json (alive layer)
   python vve.py mix SLUG                       voice + music (ducked) + sfx -> public/SLUG/mix.wav (-14 LUFS, TP -1)
   python vve.py validate SLUG                  storyboard checks (anchors, timing, text, safe areas)
   python vve.py stills SLUG 1.2,5,9.5 [--scale 0.5]   render stills + contact sheet for visual review
   python vve.py render SLUG [--crf 18]         render MP4, mux audio, run technical QA
   python vve.py render3d SLUG [--shots ids] [--pct 100] [--samples 32] [--still 1.0,2.5]   Blender 3D plates (shots3d.py) -> public/SLUG/shots/*.mp4
-  python vve.py qa SLUG                        validate_render on the final MP4 (frames, audio, specs)
+  python vve.py qa SLUG                        validate_render on the final MP4 (frames, audio, specs) + style match
+  python vve.py style SLUG [--set fav|all|family --family F1]   compare the render with the reference reels (numbers +
+                                               side-by-side sheet) -> out/SLUG/style_match/report.md
+  python vve.py visor SLUG                     prepare the Visor viewer pass (hook frames, strips, timeline flags)
   python vve.py package SLUG                   zip editable source + MP4 + reports into out/SLUG/
 
 Studio location: --studio, or $VVE_STUDIO, or ~/Videos/viral-video-engine/studio.
@@ -85,8 +90,11 @@ def cmd_doctor(a):
                "voice: none -> silent captions-only render, report limitation")
     gpu = ver(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
     env["gpu"] = gpu
-    rec.append(("sets: Blender 3D plates (component Plate + shots3d.py, vve.py render3d)" + (" on GPU " + gpu if gpu else " — no NVIDIA GPU: use --samples 16 --pct 75, expect hours"))
-               if env["blender"] else "sets: Blender missing -> install Blender >= 4.2 for 3D plates; fallback = SVG kit sets (flatter look, report it)")
+    rec.append("sets: three.js stage inside Remotion (kit3d + `new SLUG --style 3d`) — default look (WebGL via ANGLE"
+               + (", GPU " + gpu + ")" if gpu else ", CPU fallback is slow)"))
+    if env["blender"]:
+        rec.append("alt sets: Blender Cycles plates (component Plate + shots3d.py, vve.py render3d) for photoreal heroes only")
+    rec.append("voice: user's own take (public/SLUG/voice_user.wav, e.g. ElevenLabs) is preferred; edge-tts is the placeholder")
     env["recommendation"] = rec
     missing = [k for k in ("node", "npm", "ffmpeg", "ffprobe") if not env[k]] + [k for k, v in mods.items() if not v]
     env["missing"] = missing
@@ -133,7 +141,7 @@ def cmd_new(a):
     if not starter.exists():
         starter = TEMPLATE / "src" / "videos" / f"_starter-{a.style}"
     if not starter.exists():
-        die(f"no starter for style '{a.style}' (nocturne|golden|stage|studio)")
+        die(f"no starter for style '{a.style}' (3d|nocturne|golden|stage|studio)")
     shutil.copytree(starter, vd, dirs_exist_ok=True)
     sb = json.loads((vd / "storyboard.json").read_text(encoding="utf-8"))
     sb["meta"].update({"slug": a.slug, "title": a.title or a.slug, "style": a.style, "audio": f"{a.slug}/mix.wav"})
@@ -299,6 +307,9 @@ def event_times(vd):
         for e in s.get("elements", []):
             if e["type"] in ("NumberChip", "Pill", "CardGrid", "Pin", "IconPop", "Plaque", "ChoiceList", "BigNumerals", "Brackets", "KeyRow"):
                 ev.append({"t": round(resolve(e.get("in", s["from"]), words, dur, starts), 3), "kind": "pop", "type": e["type"]})
+        # declared in-world events of 3D shots get a soft pop too (lights switching on, chips, pose changes)
+        for x in s.get("events", []) or []:
+            ev.append({"t": round(resolve(x, words, dur, starts) - 0.06, 3), "kind": "pop", "type": "event", "gain": 0.7})
     # explicit story SFX anchored to words: "sfx": [{"at": "w131", "kind": "gavel", "offset": -0.08, "gain": 1, "dur": 1.5}]
     for e in sb.get("sfx", []):
         t = resolve(e["at"], words, dur, starts) + float(e.get("offset", 0))
@@ -327,9 +338,57 @@ def cmd_mix(a):
 
 
 # ---------------------------------------------------------------- validate / stills / render / qa / package
+def cmd_beats(a):
+    vd, pub, out = paths(a.studio, a.slug)
+    src = pub / "music.wav"
+    if not src.exists():
+        die(f"{src} missing: run `vve.py music {a.slug}` or `music-edit` first")
+    return sh([PY, str(HERE / "beats.py"), str(src), str(vd / "beats.json")])
+
+
+def cmd_style(a):
+    vd, pub, out = paths(a.studio, a.slug)
+    final = out / f"{a.slug}.mp4"
+    if not final.exists():
+        die(f"{final} missing: render first")
+    cmd = [PY, str(HERE / "style_match.py"), str(final), "--set", a.set, "--out", str(out / "style_match"), "--sheet"]
+    if a.family: cmd += ["--family", a.family]
+    return sh(cmd, check=False)
+
+
+def cmd_visor(a):
+    vd, pub, out = paths(a.studio, a.slug)
+    final = out / f"{a.slug}.mp4"
+    prep = SKILL.parent / "visor" / "scripts" / "visor_prep.py"
+    if not prep.exists():
+        die("visor skill not installed next to this skill")
+    cmd = [PY, str(prep), str(final), "--out", str(out / "visor")]
+    if (vd / "words.json").exists(): cmd += ["--words", str(vd / "words.json")]
+    if (pub / "voice.wav").exists(): cmd += ["--voice", str(pub / "voice.wav")]
+    if (vd / "narration.txt").exists(): cmd += ["--script", str(vd / "narration.txt")]
+    return sh(cmd, check=False)
+
+
+def own_world(st, vd):
+    """every video needs its own people and places: flags what was left over from the starter or taken from another video"""
+    W, starter = [], st / "src" / "videos" / "_starter-3d"
+    if vd.name.startswith("_") or not (vd / "shots.ts").exists(): return W
+    code = "\n".join(p.read_text(encoding="utf-8") for p in vd.glob("*.ts*"))
+    for f, what in (("cast.ts", "the placeholder people of the starter: design the cast of THIS story"), ("world.md", "an empty world sheet: fill it first (creative/world-design.md)")):
+        if (vd / f).exists() and (starter / f).exists() and (vd / f).read_bytes() == (starter / f).read_bytes(): W.append(f"{f} is still {what}")
+    for m in sorted(set(re.findall(r"from \"\.\./([^./\"][^/\"]*)/", code)) - {"kit3d", "kit"}): W.append(f"imports from another video ({m}): copy the technique into kit3d, not its characters or sets")
+    if re.search(r"\bstreet\(S", code): W.append("uses street(), a Colombian colonial street at night: keep it only if this story happens there; otherwise places.world + outdoor/room/things")
+    mt, sb = re.search(r"makeTiming\([^\n]*?\[\s*\d[\d,\s]*\]\s*(?:,\s*[\d.]+\s*(?:,\s*([\d.]+))?)?\s*\)", code), vd / "storyboard.json"
+    if mt and sb.exists():
+        meta = json.loads(sb.read_text(encoding="utf-8")).get("meta", {}); have, want = float(mt.group(1) or 1.2), float(meta.get("tail", 1.2))
+        if not meta.get("duration") and abs(have - want) > 0.02: W.append(f"makeTiming tail {have} s but storyboard meta.tail {want} s: the last shot gets the wrong length and the loop will not close. Pass it as the 4th argument of makeTiming")
+    return W
+
+
 def cmd_validate(a):
     vd, pub, out = paths(a.studio, a.slug)
     write_registry(a.studio)
+    for w in own_world(a.studio, vd): print("WARNING:", w)
     return sh([PY, str(HERE / "validate_storyboard.py"), str(vd), "--out", str(out / "storyboard_report.json")], check=False)
 
 
@@ -354,12 +413,38 @@ def cmd_stills(a):
     print(f"review: {out / 'stills_sheet.jpg'}")
 
 
+def cmd_framing(a):
+    """Framing + safe zone: projects every person, tracked card and HUD item of every camera setup (no video needed)."""
+    st = a.studio
+    vd, pub, out = paths(st, a.slug)
+    write_registry(st)
+    od = out / "framing"; od.mkdir(parents=True, exist_ok=True)
+    for old in od.glob("safe_*.jpg"): old.unlink()
+    sb = json.loads((vd / "storyboard.json").read_text(encoding="utf-8")); fps = sb["meta"].get("fps", 30)
+    words = json.loads((vd / "words.json").read_text(encoding="utf-8"))
+    def start(v):
+        if isinstance(v, str) and v.startswith("w"): return words[int(v[1:])]["s"] if words else int(v[1:]) * 0.35
+        return float(v)
+    starts = [round(start(s["from"]) * fps) / fps for s in sb["scenes"]]
+    data = od / "framing.json"
+    sh(["node", str(HERE / "framing_probe.mjs"), str(st), comp_id(a.slug), str(data), ",".join(str(round(t * fps) + 1) for t in starts)], cwd=st, env=remotion_env(st))
+    final = out / f"{a.slug}.mp4"
+    cmd = [PY, str(HERE / "framing_lint.py"), str(data), str(od), "--starts", ",".join(f"{t:.4f}" for t in starts)]
+    if a.sheets and final.exists(): cmd += ["--video", str(final)]
+    rc = sh(cmd, check=False)
+    if rc: sys.exit(rc)
+
+
 def cmd_render(a):
     st = a.studio
     vd, pub, out = paths(st, a.slug)
     out.mkdir(parents=True, exist_ok=True)
     if cmd_validate(a) != 0 and not a.force:
         die("storyboard validation failed (see report) — fix or pass --force")
+    sh_ts, fr = vd / "shots.ts", out / "framing" / "framing.md"
+    if sh_ts.exists() and not a.frames:
+        if not fr.exists() or fr.stat().st_mtime < sh_ts.stat().st_mtime: print(f"WARNING: framing not checked since the last edit of shots.ts -> run `vve.py framing {a.slug}` (QC 3, item 18)")
+        elif "FAIL" in fr.read_text(encoding="utf-8").splitlines()[0]: print(f"WARNING: {fr} still lists framing blockers")
     raw = out / "video_raw.mp4"
     cmd = [NPX, "remotion", "render", "src/index.ts", comp_id(a.slug), str(raw), "--codec", "h264", "--crf", str(a.crf), "--pixel-format", "yuv420p", "--log", "warn"]
     if a.scale != 1: cmd += ["--scale", str(a.scale)]
@@ -384,8 +469,11 @@ def cmd_qa(a):
     vd, pub, out = paths(a.studio, a.slug)
     final = out / f"{a.slug}.mp4"
     sb = json.loads((vd / "storyboard.json").read_text(encoding="utf-8"))
-    return sh([PY, str(HERE / "validate_render.py"), str(final), "--storyboard", str(vd), "--out", str(out / "qa"),
-               "--width", str(sb["meta"].get("width", 1080)), "--height", str(sb["meta"].get("height", 1920)), "--fps", str(sb["meta"].get("fps", 30))], check=False)
+    rc = sh([PY, str(HERE / "validate_render.py"), str(final), "--storyboard", str(vd), "--out", str(out / "qa"),
+             "--width", str(sb["meta"].get("width", 1080)), "--height", str(sb["meta"].get("height", 1920)), "--fps", str(sb["meta"].get("fps", 30))], check=False)
+    # informational: how close the render sits to the favourite references (never blocks)
+    sh([PY, str(HERE / "style_match.py"), str(final), "--set", "fav", "--out", str(out / "style_match"), "--sheet"], check=False)
+    return rc
 
 
 def find_blender():
@@ -452,7 +540,7 @@ def main():
     ap.add_argument("--studio", type=Path, default=DEFAULT_STUDIO)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("doctor"); sp.add_parser("init-studio")
-    p = sp.add_parser("new"); p.add_argument("slug"); p.add_argument("--style", default="nocturne"); p.add_argument("--title"); p.add_argument("--force", action="store_true")
+    p = sp.add_parser("new"); p.add_argument("slug"); p.add_argument("--style", default="3d"); p.add_argument("--title"); p.add_argument("--force", action="store_true")
     p = sp.add_parser("voice"); p.add_argument("slug"); p.add_argument("--voice", default="es-CO-GonzaloNeural"); p.add_argument("--rate", default="+6%")
     p.add_argument("--pitch", default="+0Hz"); p.add_argument("--lang", default="es")
     p.add_argument("--max-pause", type=float, default=0.55, help="compress silences longer than this (s); 0 = keep")
@@ -461,8 +549,12 @@ def main():
     p = sp.add_parser("music-edit"); p.add_argument("slug")
     p = sp.add_parser("mix"); p.add_argument("slug"); p.add_argument("--music-db", type=float, default=-22); p.add_argument("--sfx-db", type=float, default=-20)
     p.add_argument("--no-music", action="store_true"); p.add_argument("--no-sfx", action="store_true")
+    p = sp.add_parser("beats"); p.add_argument("slug")
+    p = sp.add_parser("style"); p.add_argument("slug"); p.add_argument("--set", default="fav", choices=["fav", "all", "family"]); p.add_argument("--family")
+    p = sp.add_parser("visor"); p.add_argument("slug")
     p = sp.add_parser("validate"); p.add_argument("slug")
     p = sp.add_parser("stills"); p.add_argument("slug"); p.add_argument("times"); p.add_argument("--scale", type=float, default=0.5)
+    p = sp.add_parser("framing"); p.add_argument("slug"); p.add_argument("--sheets", action="store_true", help="also draw the safe zone on the rendered mp4 (first/middle/last frame of every setup)")
     p = sp.add_parser("render"); p.add_argument("slug"); p.add_argument("--crf", type=int, default=18); p.add_argument("--scale", type=float, default=1)
     p.add_argument("--frames"); p.add_argument("--force", action="store_true")
     p = sp.add_parser("render3d"); p.add_argument("slug"); p.add_argument("--shots"); p.add_argument("--pct", type=int, default=100)
@@ -472,7 +564,7 @@ def main():
     a = ap.parse_args()
     a.studio = a.studio.expanduser().resolve()
     {"doctor": cmd_doctor, "init-studio": cmd_init, "new": cmd_new, "voice": cmd_voice, "music": cmd_music, "sfx": cmd_sfx, "music-edit": cmd_music_edit, "mix": cmd_mix,
-     "validate": cmd_validate, "stills": cmd_stills, "render": cmd_render, "render3d": cmd_render3d, "qa": cmd_qa, "package": cmd_package}[a.cmd](a)
+     "validate": cmd_validate, "beats": cmd_beats, "style": cmd_style, "visor": cmd_visor, "stills": cmd_stills, "framing": cmd_framing, "render": cmd_render, "render3d": cmd_render3d, "qa": cmd_qa, "package": cmd_package}[a.cmd](a)
 
 
 if __name__ == "__main__":

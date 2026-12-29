@@ -49,9 +49,10 @@ What they share (the reasons they are favourites):
 8. **Cuts land on sentences, states change every 1.5–3 s.** 2–13 cuts per video, but inside a shot something changes
    on almost every stressed word (a city lights up, a chip counts, a label pops, a wave ring expands). R18 has only
    2 cuts in 62 s: one moving street carries it.
-9. **Loop and identity CTA.** All four end on "Envíaselo a quien…" (a specific person: whoever drinks tinto without
-   asking, whoever lights candles with you, that friend who always lights them late) + a comment question ("¿de qué
-   color va a ser la tuya?", "¿de qué país eres?", "¿qué otra catástrofe quieres ver?"). Comment bubbles pop over the
+9. **Loop and identity CTA.** R17–R19 end on "Envíaselo a quien…" (a specific person: whoever drinks tinto without
+   asking, whoever lights candles with you, that friend who always lights them late); all four ask a comment question
+   ("¿de qué color va a ser la tuya?", "¿de qué país eres?"; R20 only asks: "¿Qué otra catástrofe quieres ver? Dímelo
+   en comentarios."). Corrected 2026-12-28 after the linter test on the R20 transcript. Comment bubbles pop over the
    map for "cuéntame de qué país eres" (R19). The last shot returns to the first set.
 10. **Hook = "¿Sabías/Sabes que…?" or "¿Qué pasaría si…?" + a twist in the 2nd sentence** ("Y ni los colombianos se
     ponen de acuerdo…", "Nunca ha pasado."). Ending reframes the hook ("no es que el tinto sea amargo, es que te
@@ -68,6 +69,23 @@ How to apply in a new video (storyboard checklist):
 - [ ] Which light turns on when (light cues on stressed words, synced to the alive layer of `animation/motion-system.md`).
 - [ ] One colour per list item; place labels on the object for every place name.
 - [ ] Last shot = first set; CTA names a specific person + one comment question.
+
+## 0c. How the user wants it DRAWN (approved on velitas v3, 2026-12-29) — valid for any story
+Their words: "me gustó mucho, de verdad mucho, lo de los personajes, están mucho mejores, las profundidades". And right after:
+"tiene que ser global, no siempre será la misma historia ni los mismos personajes". So the table below is the METHOD; the velitas street,
+candles, night, cat, dog and people are ONE result of it and are not reused. World and cast: `creative/world-design.md`.
+| Keep in every video (how) | Decide again in every video (what) |
+|---|---|
+| People = flat illustrated figures (`figure.ts`): big readable eyes, key light on the face, thin rim on the other side | who they are, clothes, era, skin, hair, what they hold |
+| Each person has a job in the line (argues, sleeps, points, runs late) | the relationship between them |
+| Real 3D depth: near, middle and far layer, sharp, floor that receives the light | the place: street, lab, farm, kitchen, space |
+| One light source the eye understands, and it changes with the story | hour and colour of the light: day is as valid as night |
+| 3 hues + 1 accent (fewer than you want; R19 still wins here) | which ones |
+| Signs of life at three distances; animals and props drawn with material detail (fur, seams, wear) | which animals or objects, if any |
+| Setups with intent (wide → face → object), slow push, 1–4° of roll that settles, cuts on words | the order the story needs |
+| Compose for x 65–950, y 250–1480 before decorating (`vve.py framing`) | — |
+
+Still below the references: R19 is calmer (10 hard cuts vs our 30+), uses fewer hues and brings back ONE map. Next video: cut less.
 
 ## 0. Addendum — batch 2 (R14–R16, added 2026-12-06)
 Measured: luma median 0.11–0.14 (p10 0.02–0.06), saturation 0.14–0.16, 60 fps, LUFS −14.1…−14.3 — the same dark,

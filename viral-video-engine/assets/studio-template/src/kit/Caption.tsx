@@ -78,7 +78,7 @@ export const Caption: React.FC<{ breaks?: Anchor[]; highlights?: Anchor[]; icons
           const isActive = t >= on && (t < next || i === b - 1);
           const isHl = hl.has(i);
           const colorMode = mode === "color";
-          const color = colorMode && isHl ? accent : isActive || isHl ? th.active : th.past;
+          const color = colorMode && isHl ? accent : isActive || isHl ? th.active : colorMode ? "#AEB3C2" : th.past;
           const boxP = isHl && !colorMode ? springT(t - on - CAPTION.boxDelay, 260, 18) : 0;
           const popP = isHl && colorMode ? springT(t - on, 320, 14) : 1;
           const popS = isHl && colorMode ? 1 + 0.07 * Math.sin(Math.PI * clamp(popP)) * (1 - clamp(t - on - 0.35, 0, 1)) : 1;

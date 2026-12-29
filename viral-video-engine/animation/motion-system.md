@@ -37,8 +37,10 @@ Root = hip; when switching sit → stand interpolate `y` too (see `Forgive` in t
 Default hard cut. `transition: "flash"` once per video max (twist/reveal). Scale dives = camera keys to 3–6× then cut at the peak.
 
 ## "Alive" layer for three.js scenes (lambada v5, 2026-12-06)
-The user called v4 "muerto, apagado". The production was correct but flat. What fixed it (code in
-`studio/src/videos/lambada/fiesta/live.ts` and `Lambada.tsx`, reusable for any three.js short):
+The user called v4 "muerto, apagado". The production was correct but flat. What fixed it is now built into the shared
+engine: `kit3d/live.ts` (`setHits`, `pulse`, beams, `Smear`) and `kit3d/Scene3D.tsx` (rim lights, punch, bloom/exposure
+breathing, DOF, whips) — every `makeScene3D` video gets it; tune it per shot with `LOOK[id]` (energy, rim, dof, whipIn/Out)
+and `Built.energy(f)`. Beats: `vve.py beats SLUG` (scripts/beats.py) after the music. Details:
 - **Music-driven pulses.** Detect the low-end hits of the music bed (35–160 Hz spectral flux peaks, local threshold,
   ≥ 0.22 s apart) into `beats.json` [t, strength]. Avoid the librosa beat grid: on the Lambada it locked to a 3/2 ratio.
   `pulse(t)` gives a decaying envelope. On strong hits (≥ 0.55) the fov punches −1.7° and the roll kicks. On every hit,

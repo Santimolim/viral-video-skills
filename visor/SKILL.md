@@ -24,10 +24,12 @@ watching does. You are allowed — expected — to swipe at any moment, includin
 ## Procedure
 1. **Prepare** (skip nothing):
    `python scripts/visor_prep.py VIDEO.mp4 --out <dir>/visor [--words words.json] [--voice voice.wav] [--script narration.txt]`
-   In a VIRAL VIDEO ENGINE project: video `out/SLUG/SLUG.mp4` (or the delivered file), words `src/videos/SLUG/words.json`,
+   In a VIRAL VIDEO ENGINE project the shortcut is `python vve.py visor SLUG` (same files). Video `out/SLUG/SLUG.mp4` (or the delivered file), words `src/videos/SLUG/words.json`,
    voice `public/SLUG/voice.wav`, script `src/videos/SLUG/narration.txt`, out dir `out/SLUG/visor/`.
 2. **Hook first** — open `hook.jpg` (0-3 s at 10 fps). Run the stop-scroll test in `references/criterios.md` §1
    (frame 0, first motion, first word, the open question, the pattern-break). Score 0-10. Say plainly whether you stop.
+   Then compare with the user's favourites: `hook_vs_refs.jpg` (our 0-3 s next to R16-R20) and the "Gancho vs
+   favoritos" table in `timeline.md` (§1b). Say where our hook is weaker than theirs, concretely.
 3. **Watch as a scroller** — open `strip_01.jpg`, `strip_02.jpg`… in order *with* `timeline.md` beside them (sentences,
    per-second change / novelty / caption contrast / loudness, automatic flags). For every ~2 s window ask the three
    questions of §2: *¿qué hay de nuevo? ¿qué me prometen? ¿por qué no me voy?* Write the interest level (0-100) per beat.
@@ -61,7 +63,8 @@ watching does. You are allowed — expected — to swipe at any moment, includin
 | music drop / silence / energy | `src/videos/SLUG/music_edit.json` → `vve.py music-edit`, then `vve.py mix` |
 | SFX accents | storyboard `"sfx": [{"at": "wN", "kind": "gavel|thump|crackle|horn|sparkle|pop"}]` → `vve.py sfx` + `mix` |
 | script wording | `narration.txt` → new voice take → `vve.py voice` (or user recording) → re-time everything |
-| re-check | `vve.py render SLUG` → `visor_prep.py` → this procedure again |
+| look far from the favourites (too dark/bright, grey, too few changes) | `vve.py style SLUG` → `out/SLUG/style_match/report.md` lists the metrics outside the reference range and what to change |
+| re-check | `vve.py render SLUG` → `vve.py visor SLUG` → this procedure again |
 
 ## Output
 Spanish, using `templates/informe.md`: veredicto en una línea, gancho, curva de interés con marcas de tiempo, puntos de

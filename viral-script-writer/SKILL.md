@@ -1,6 +1,6 @@
 ---
 name: viral-script-writer
-description: Write a ready-to-record Spanish script for a vertical viral reel/short/TikTok (45–90 s) from a one-line idea, using the hook → question → beats → escalation → callback → CTA structure learned from 16 viral Spanish curiosity reels. Researches and sources the facts, picks one of 7 templates (cómo funciona, récord/orgullo local, versus/ranking, qué pasaría si, historia, parábola/psicología, tutorial), times it to ~2.85 words/s, and returns the script plus a beat table with visual notes, caption keywords and sources. Use when the user asks for "un guion", "guion para un reel/TikTok/short", "escríbeme el texto del video sobre X", gives a video idea and wants the narration, or wants hook/CTA variations. Script only — for the full video use viral-video-engine.
+description: Write a ready-to-record Spanish script for a vertical viral reel/short/TikTok (45–90 s) from a one-line idea, using the hook → question → beats → escalation → callback → CTA structure learned from 20 viral Spanish curiosity reels (5 of them the user's favourites: R16–R20). Researches and sources the facts, picks one of 7 templates (cómo funciona, récord/orgullo local, versus/ranking, qué pasaría si, historia, parábola/psicología, tutorial), times it to ~2.85 words/s, and returns the script plus a beat table with visual notes, caption keywords and sources. Use when the user asks for "un guion", "guion para un reel/TikTok/short", "escríbeme el texto del video sobre X", gives a video idea and wants the narration, or wants hook/CTA variations. Script only — for the full video use viral-video-engine.
 ---
 
 # Viral script writer
@@ -22,7 +22,9 @@ skeleton, hook types, body devices, endings, CTA bank and templates A–G live t
 5. **Write the beats**: ~10 words per sentence, a punch fragment every few lines, every number followed by an everyday
    scale, every invisible mechanism explained with a daily-life analogy, "Pero" turns, self-asked mini-questions.
 6. **Check**: run `python scripts/check_script.py guion.txt --target 60` (word count, duration at 2.85 w/s, sentence
-   lengths, questions, turns, CTA, numbers without scale hints). Fix what it flags. Then the manual checklist in
+   lengths, questions, turns, CTA, numbers without scale hints — spelled-out numbers too —, Spain-only words, and the
+   favourites' checks: hook type, a twist in sentence 2, a "No es que… es que…" reframe, identity CTA "Envíaselo a
+   quien…" + a comment question). Fix what it flags; `--json` for machine output, `--spain` for a Spain audience. Then the manual checklist in
    playbook §8. Confirm no sentence is copied from a reference.
 7. **Deliver** in the format below. If the user then wants the video, hand off to the `viral-video-engine` skill
    (its step 4 accepts this narration as-is).

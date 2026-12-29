@@ -1,4 +1,87 @@
-# Benchmark report — v1.1.0 (2026-12-03): rendered 3D sets
+# Benchmark report
+
+## v1.3 (2026-12-28): kit3d engine + measured reference match
+Test video **luz-del-sol** ("Si el Sol se apagara…", 81 words, 25.7 s, F1, kit3d `makeScene3D`, two recurring sets, a
+stopwatch and two count chips as gauges, edge-tts placeholder voice, cosmic music + `beats.py` hits).
+| Round | change | QA | match vs favourites R16–R20 | black px |
+|---|---|---|---|---|
+| 1 | first full render | PASS (−14.1 LUFS, TP −1.3) | 74.1 % | 28 % |
+| 2 | grade fixed to exact sRGB (was pow 2.2), navy space sky, space sat 1.15 | PASS | 79.9 % | 5.4 % |
+| 3 | caption scrim tinted navy instead of near-black, hill shots expo 1.14, hotter Sun core | PASS | **94.6 %** | 0.0 % |
+Residual: highlights p95 0.62 (refs 0.66–0.74), motion 1.6 (refs 2.0–4.5), and the Sun sits behind the caption in two
+space shots (readable on the scrim, but move hero suns below y 0.32 in the next video).
+
+### Skill made global (2026-12-29)
+User: "tiene que ser global, no siempre será la misma historia ni los mismos personajes". The starter still had the velitas street and
+the docs mixed the way of drawing with that video's content. Now: `places.ts`, wider wardrobe, neutral starter, `world-design.md`,
+validator warnings. Checked with stills only (no full video yet) on five unrelated placeholder worlds: lab, Rome, city at dusk, snow, kitchen.
+| velitas | v1 | v2 | v3 |
+|---|---|---|---|
+| `style_match` vs favourites | 88.1 % | 90.9 % | 95.8 % |
+| the user | "feos, genérico, suave" | loved people and depth, asked for framing care and more detail | "me encantó" |
+| badly framed setups (agent) | not checked | 25 | round 2: 9 · round 3: 1 (fixed and checked in the final render, no round 4) |
+`vve.py framing` missed that last one (a calendar over an eye of a small background face); the new face-cover rule catches it.
+The metric rose 3 points between a version they disliked and one they loved: it measures light, colour and pace, not drawing or framing.
+
+### Same-audio benchmark: cafe-tinto vs R17 (2026-12-29, private): first full video with the global skill
+R17's audio + transcript only, new cast, sets and running gag; our pictures were finished before opening the reference. **Not fully blind**
+(the skill was distilled from refs that include R17). Two full renders; the second fixed 3 framing/overlay details found on the MP4.
+| | ours | R17 |
+|---|---|---|
+| `style_match` vs favourites | 96.1 % | n/a |
+| hard cuts / other visible changes | 15 / 36 | 15 / 18 |
+| cuts within 0.1 s of a word start | 100 % | 47 % |
+| motion / big jumps per minute | 2.3 / 13.8 | 4.7 / 29.8 |
+| median luma / colourfulness | 0.25 / 0.25 | 0.28 / 0.23 |
+Both chose, independently: a transparent look into the cup, drum + roast dial, sacks leaving, burnt rice pot, growing up with a cup, chocolate + caramel.
+**R17 does better:** the object is the star and huge (cup, bean, pot, drum fill the frame in almost every shot); at 0.9 s it dives INTO the cup;
+real-looking surfaces (pitted bean, enamel, wood); twice the motion; plain background behind each object and an empty caption band.
+**Ours does better:** people and a story, a running gag with a payoff, one gauge that comes back, easter eggs, cuts exactly on words.
+Lessons, now in `creative/world-design.md`: object scale, enter the object early, surface relief. The user's verdict is still pending.
+
+### Round 2 of the same benchmark: cafe-tinto2 (2026-12-29, private): built from the reports of the agent crew
+The user disliked the insect gag and asked for agents (ideas, functioning, textures, lighting, easter eggs). Same audio, all shots redone.
+| | v1 | v2 | R17 |
+|---|---|---|---|
+| `style_match` vs favourites | 96.1 % | 91.5 % (day scenes are brighter and more colourful than the set) | n/a |
+| motion / big jumps per minute | 2.3 / 13.8 | 3.2 / 21.8 | 4.7 / 29.8 |
+| hard cuts / other visible changes | 15 / 36 | 17 / 40 | 15 / 18 |
+| cuts within 0.1 s of a word start | 100 % | 94 % | 47 % |
+QA: pass, one warning (in-shot cuts). The lint still shows one intended blocker (the dive into the cup). The framing agent found 5 blockers on the first
+render that no script had caught: a tape that changed hands, a plate behind an apron, a scoop over the dial word, a hand over a label, a loop with a bus popping in.
+They were fixed and checked by the author on stills and frame strips; the agent did not run again.
+**R17 still does better:** plainer backgrounds behind each object, more motion, an emptier caption band. **Lesson:** a lower style score can be the right
+choice when the story needs daylight; read the metric together with the picture. The user's verdict on v2 is pending.
+
+### Same-audio benchmark: velitas vs R19 (2026-12-28, private)
+R19's audio + transcript only; our pictures were finished before opening the reference (`scripts/compare_same_audio.py`).
+**Not fully blind**: the skill was distilled from refs that include R19, and its thumbnails had been seen earlier.
+| | ours | R19 |
+|---|---|---|
+| hard cuts / other visible changes | 14 / 38 | 10 / 21 |
+| changes within 0.1 s of a word start | 71 % | 67 % |
+| median luma / colourfulness | 0.26 / 0.27 | 0.13 / 0.15 |
+All ten R19 cuts have one of ours within ~0.4 s (sentence starts). Both chose, independently: candle street, clock,
+ship + lit coast, devil on a pyre, lantern corridor, palms + sunrise, 7 / 8 calendars.
+**R19 does better:** half the brightness and half the colours, so its candles really glow; ONE map comes back in three stretches (~22 of 70 s) and
+tells you where you are; hundreds of tiny lights give scale; the caption band stays empty.
+**Ours does better:** people with faces and actions, the melting candle-clock as one recurring gauge, depth.
+Lessons: (1) when the subject IS a light, build the set at luma p50 ~0.13 and 2-3 hues; (2) geography scripts need one
+returning map; (3) nothing bright behind y 0.15-0.28; (4) proofread the whisper transcript ("al anochecer" came out as
+"a la noche ser") before anchoring shots.
+
+Past productions measured with the same tool (old grade bug included):
+| video | vs favourites | vs all 20 | main gaps |
+|---|---|---|---|
+| procrastinación (SVG/Blender) | 77.1 % | 90.7 % | black, p5 |
+| objetos-calle v3 | 77.2 % | 89.3 % | black, p5 |
+| sin-luna | 83.5 % | 90.3 % | black |
+| lambada v3 | 79.7 % | 98.1 % | black |
+| lambada v5 (the user's favourite cut) | 64.6 % | 83.2 % | p95 0.91 clipped, too many big jumps, too colourful |
+The `_starter-3d` scaffold (`vve.py new SLUG --style 3d`) was tested end to end: scaffold → tsc clean → stills of all
+three shots.
+
+# v1.1.0 (2026-12-03): rendered 3D sets
 
 v1.0 scored 6.5–7.5/10. The main gap was illustration depth: flat SVG sets against the references' rendered 3D.
 In v1.1 every set of the five videos is re-made as a Blender 5.2 Cycles plate (RTX 4060 laptop, OptiX, 32 samples +
@@ -103,9 +186,8 @@ materials, characters) and voice performance.
 studio kit used for the five renders (`diff -r`).
 
 ## Known limitations (honest)
-- Renderer is SVG/React 2.5D. Stylised-3D looks of the references (soft global illumination, PBR materials, detailed
-  characters) are approximated with gradients, rim light and glow; a Blender/three.js hero path is documented
-  (development/technology-selection.md) but not implemented.
+- (v1.0 note, superseded) The SVG renderer approximated 3D; since v1.3 the three.js kit3d stage is the default and
+  Blender plates are the photoreal option.
 - Every video still needs ~120–170 lines of new scene code written by Claude; the kit removes boilerplate but the sets are
   bespoke by design (originality rule). Production time is dominated by this plus visual review.
 - Voice: edge-tts neural voices only (online). No emotional direction/SSML styles in this version.

@@ -8,18 +8,24 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
     "@remotion/cli": "4.0.445",
     "@remotion/google-fonts": "4.0.445",
+    "@remotion/three": "4.0.445",
     "d3-geo": "3.1.1",
+    "postprocessing": "6.39.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.445",
+    "three": "0.171.0",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
   },
   "devDependencies": {
     "@types/d3-geo": "3.1.0",
     "@types/react": "19.2.7",
+    "@types/three": "^0.171.0",
     "@types/topojson-client": "3.1.5",
     "typescript": "5.9.3"
   }

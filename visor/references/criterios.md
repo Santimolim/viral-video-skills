@@ -13,6 +13,18 @@ Puntúa cada punto 0–2 (total 10):
 Lectura: 8–10 se queda · 5–7 lo duda, decide en el segundo 3–5 · 0–4 desliza.
 Además: ¿el gancho se entiende **sin sonido**? (muchos ven en silencio: el subtítulo y la imagen deben sostenerlo).
 
+## 1b. Referencia medida: los ganchos de los favoritos del usuario (R16–R20, transcripciones whisper)
+| | R16 anillos | R17 tinto | R18 velitas | R19 velitas | R20 magnitud 10 |
+|---|---|---|---|---|---|
+| primera palabra | 0,00 s | 0,00 s | 0,00 s | 0,00 s | 0,00 s |
+| 1.ª frase | pregunta, 9 pal, fin 3,0 s | pregunta, 10 pal, 2,6 s | pregunta, 13 pal, 4,9 s | pregunta, 17 pal, 5,2 s | pregunta, 9 pal, 2,9 s |
+| giro (2.ª frase) termina | 6,2 s | 7,5 s | 11,5 s | 8,9 s | 4,3 s («Nunca ha pasado.») |
+| palabras en 0–3 s | 9 | 10 | 9 | 10 | 9 |
+Los cinco abren con la pregunta del video en la primera frase («¿Qué pasaría si…?» / «¿Sabías/Sabes que…?») y el
+sujeto ya encendido en pantalla. Un gancho que tarda más de ~5 s en plantear su pregunta, o que no la plantea, está por
+debajo de lo que el usuario considera bueno: penalízalo en el punto 4 aunque la imagen sea bonita. `visor_prep.py` pone
+la tabla «Gancho vs favoritos» en timeline.md y la hoja `hook_vs_refs.jpg`.
+
 ## 2. Las tres preguntas cada ~2 segundos
 - **¿Qué hay de nuevo?** — información, imagen, emoción o sonido que no estaba hace 2 s.
 - **¿Qué me prometen?** — una pregunta abierta todavía sin responder (el "loop" que tira hacia delante).

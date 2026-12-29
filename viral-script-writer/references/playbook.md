@@ -78,7 +78,7 @@ If the topic belongs to a country, name it (local pride drives shares: Bogotá, 
   Te leo en los comentarios."
 - Vote: "Escribe tu número en los comentarios." (after numbering the options)
 - Joke follow: "Sígueme antes de que [callback absurdo del tema]."
-- Identity pair (all 4 user favourites R17–R20 end like this): share to a specific person + one comment question
+- Identity pair (R17–R19 end like this; R20 keeps only the question): share to a specific person + one comment question
   tied to the viewer's own identity: "Envíaselo a quien [hábito exacto]. Y cuéntame, ¿[tu color / tu país / tu
   hora]?". Region-based topics ask "¿de qué país/ciudad eres y qué hacen allá?".
 Use 1 CTA, max 2. Never "dale like y suscríbete" alone.
