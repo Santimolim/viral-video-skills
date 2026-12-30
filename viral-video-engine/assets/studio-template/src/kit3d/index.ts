@@ -12,6 +12,7 @@ export type { Built, Look, Scene3DConfig } from "./Scene3D";
 // Directing helpers: ./director (cuts, push, pop, out, hudCard, pill, say, dial, card, backdrop, person, crowd, fire, rockets, street)
 // Places for any story: ./places (world(S, light), outdoor, room, plinth) + your own painters
 // Libraries (import directly from the file to keep bundles small):
+//   ./strokes     camera as strokes: flow, needle, plunge, crane, ride, hits, alive, take, two (motion-system.md "A camera with an idea")
 //   ./doll        articulated glossy 3D dolls with faces, outfits and poses
 //   ./world3d     rig() lights, floor, houses, palms, bulbs, map3d/route3d/pin3d, sea, terrain, desk, confetti, rings
 //   ./planets     litMat, earth(), moon(), spaceSky, sea/sand/reef textures, spot cones, corona

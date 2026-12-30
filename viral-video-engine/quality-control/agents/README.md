@@ -6,6 +6,7 @@ texturas, iluminación… uno que se encargue de los easter eggs") and is now pa
 |---|---|---|---|
 | Ideas | thread, hook, what each shot shows | with the storyboard, before drawing; again if a version feels generic | `ideas.md` |
 | Easter eggs | eggs that live in the set and never steal the scene | with the storyboard; audit on the first render | `easter-eggs.md` |
+| Camera director | camera plan with one idea, then the moves | after the storyboard; again if the camera feels generic or frantic | `camera-director.md` |
 | Textures | materials, recipes to paste | first look-check stills or first render | `textures.md` |
 | Lighting | light source, subject priority, colour story, one light event per word | same moment, in parallel | `lighting.md` |
 | Functioning | everything works: timing, text, hands, logic, loop, code | first full render | `functioning.md` |
@@ -27,3 +28,5 @@ How to use them well:
 6. **Check the fixes for side effects.** Ending overlays 7 frames early left bubbles on screen for 0.35 s. Resume the SAME agent
    (SendMessage) for round 2: it remembers what it asked for.
 7. Two rounds are normal. A third one means the shot must be redesigned, not nudged.
+8. **User marks on screenshots:** one agent per marked item, each owning one file (`parts/<item>.ts`), so they work in parallel without clashes. You
+   integrate, then judge the result in motion: parts that look right on stills can add up to a restless video.

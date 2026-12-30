@@ -53,6 +53,36 @@ They were fixed and checked by the author on stills and frame strips; the agent 
 **R17 still does better:** plainer backgrounds behind each object, more motion, an emptier caption band. **Lesson:** a lower style score can be the right
 choice when the story needs daylight; read the metric together with the picture. The user's verdict on v2 is pending.
 
+### Same-audio benchmark: terremoto-10 vs R20 (2026-12-29, private): agent crew from the first render
+R20's audio + transcript only; pictures finished before opening the reference. **Not fully blind** (the skill was distilled from refs that include R20).
+Four reviewers on render 1 (lighting, functioning, textures, framing + eggs), all applied; framing checked again on render 2; render 3 is final.
+| | render 1 | final | R20 |
+|---|---|---|---|
+| `style_match` vs favourites | 92.6 % | 95.3 % | n/a |
+| framing blockers, automatic probe | 49 before the first render, 3 after it | 0 | n/a |
+| framing blockers, agent looking at the MP4 | 9 | 1 on render 2, fixed and checked on stills by the author | n/a |
+| hard cuts / other visible changes | n/a | 36 / 53 | 9 / 26 |
+| cuts within 0.1 s of a word start | n/a | 97 % | 67 % |
+| motion / big jumps per minute | 3.7 / 22 | 3.5 / 22.6 | 2.7 / 9.2 |
+| colourfulness | n/a | 0.225 | 0.123 |
+Both chose, independently: drum recorder, 1 vs 32 balls, coast line of the Americas with a km counter and a third-of-the-world arc, towers bending, a tower
+falling whole, wave next to a building with counted floors, rings over the globe, trenches off Japan.
+**R20 does better:** calm. Four sets, 9 cuts, one object on a dark empty background, one accent colour, photographic Earth, labels on the plates and trenches.
+**Ours does better:** people and a thread (the lost 10 that is screwed back), numbers as objects, cuts on words, easter eggs that pay off.
+**Lessons:** we are 4x busier than the reference in cuts. For a science topic plan 10 to 18 cuts per 100 s and let one set live 8 s or more; name the parts of a
+diagram; one accent colour per shot. The user's verdict is pending.
+
+**v2 after user feedback (2026-12-29).** The user found four props ugly and the camera "muy genérico" although v1 scored 95.3 %. The score did not see either.
+| | v1 | v2 first render | v2 delivered | favourites p10–p90 |
+|---|---|---|---|---|
+| `style_match` | 95.3 % | 85.3 % | 85.6 % | n/a |
+| big jumps/min | 22.6 | 45.8 | 42.8 | 7–24 |
+| motion | 3.5 | 6.4 | 6.4 | 2–4.5 |
+| hard cuts | 36 | 20 | 20 | n/a |
+Lessons: slowing long moves changed the numbers very little, because the picture is still replaced; only merging or shortening moves helps. v2 stays above
+the range on purpose: most cuts became moves inside one take. The framing probe still lists 27 blockers, nearly all inside moves.
+The QA "uncovered edge" at 53.0 s was a false alarm (dark groove of the table touching the border): open the frame before believing or dismissing it.
+
 ### Same-audio benchmark: velitas vs R19 (2026-12-28, private)
 R19's audio + transcript only; our pictures were finished before opening the reference (`scripts/compare_same_audio.py`).
 **Not fully blind**: the skill was distilled from refs that include R19, and its thumbnails had been seen earlier.

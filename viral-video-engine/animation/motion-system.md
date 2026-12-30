@@ -59,3 +59,21 @@ and `Built.energy(f)`. Beats: `vve.py beats SLUG` (scripts/beats.py) after the m
   direction, with a `Smear` directional-blur pass.
 - **Captions:** `"captions": {"mode": "color", "accent": "#FFD24A"}`. The keyword is coloured with a glow and pop,
   without the outlined box. The user dislikes the boxed keyword.
+
+## A camera with an idea (three.js videos)
+Feedback that created this section: "se siente muy genérico el movimiento de cámara, encuadres". Twelve slow frontal push-ins are not a camera plan.
+1. **One sentence first.** Before any key, write what the camera IS in this story (a needle, a guest at the table, a falling object, a page being
+   turned). Every move must follow from that sentence. A new video gets a new sentence.
+2. **Plan per shot, in a table:** start frame, end frame, lens, height, what the move reveals, the word it lands on, where it is still. Two shots in
+   a row never share height + distance + direction.
+3. **Three to five signature moves per video**, each used once: through an object, one dolly zoom, a flight along the subject, a detail that turns
+   out to be part of the wide, a fall with the thing that falls. The rest is quiet.
+4. **Strokes** (`kit3d/strokes.ts`): `flow(first, [[at, duration, target, ease], …])`; strokes add up, so overlapping ones bend into arcs. `hits` only
+   on 1–2 words per shot. `alive` = breathing; ground tremor goes mostly in the SET, not in the lens.
+5. **Budget: distance, not speed.** Making a long move slower does not calm it: the picture is replaced all the same. Merge two moves into one,
+   or shorten the travel. At most one move per shot may replace the whole picture; big moves last 18–45 frames; 6–10 frame whips are for one or two moments.
+   Check with `vve.py style SLUG`: the favourites sit at 7–24 big jumps/min and motion 2–4.5. Above that needs a reason.
+6. **Faces on the way.** People half in frame during a rest are a mistake; during a move of a few frames they are fine. If a face is sliced
+   at rest, widen the lens, move the person, or leave them out of that setup.
+7. **Judge it moving.** Render a draft (`npx remotion render … --scale 0.35`, about 60 % of the full time; the scale must give whole pixels), then look at
+   2 fps sheets and at every 6th frame around each move. Stills cannot show a frantic camera.

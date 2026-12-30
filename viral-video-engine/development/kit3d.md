@@ -154,3 +154,22 @@ Import it from the file (not from the index): `slab, woodMat, studioEnv, macroSh
 - **Day scenes**: sky top no darker than about `#2c86a6`, `grade.fall` 0.92 to 0.95, and `scrim` per shot (`{ 2: 0.5, 10: 0.45 }`). With the full scrim a noon sky
   turns grey-navy and reads as night.
 - **One mutable grade per shot**: `const G = grade()`, return `grade: G`, change `G.fall` or `G.sat` in `tick` on the word that changes the mood.
+
+## Painted materials for models and miniatures: `kit3d/materials.ts` (technique only, 2026-12-29)
+Import from the file. Everything is painted per pixel once and cached; UVs are in metres so nothing is stretched.
+- `seaMat(w, d)` + `foamAt(x, z, d, w, f)`: water grid with vertex colours. 220 x 160 cells costs about 70 ms a frame and reads as water; 110 x 80 reads as plastic.
+- `sandMat(w, d)`, `sand(g, k)`: beach, and a cut through the grains (k = how much water). `ground` + `groundUV`: grass with a strip of bare earth.
+- `rockMat(cols, seed)` + `splitTop(extrudeGeometry)`: layered rock on the cut faces and another material on whatever looks up.
+- `facadeMat(col, seed, nx, ny, lit)`: storeys, blinds, balconies, shops, and windows that emit. `steel()`, `metalEnv()`, `turned()`: metal needs something bright to mirror.
+- `cloth(top, mid, bottom, seed, stars, sun)`: a painted sky on a hanging cloth, for stories told with scale models.
+Lessons of the same video:
+- **Unlit faces burn.** A dial, a clock or a document on `MeshBasicMaterial` ignores the room light: multiply its colour by about 0.6 with a warm tint, and
+  lower it further for 10 frames when something else on it must shine.
+- **`x ** 1.4` with x slightly under 0 is NaN**, and one NaN vertex colour turns a third of the picture black (bloom spreads it). Clamp before every power.
+  Curves (`CatmullRomCurve3`) overshoot below 0 even when all their points are positive.
+- **A direction taken from a value that changes sign** (which way a tower falls = sign of its sway) makes the object jump from one side to the other. Fix the side.
+- **A tool that works by itself looks like a bug.** Draw the hand (a fist card at the handle, forearm leaving the frame) in every close-up of a tool.
+- **`countChip` eases out.** When a model fills at a steady rate next to it, remap the time with `a + d * (1 - cbrt(1 - (f - a) / d))`, so both show the same number.
+- **Models in front of people:** put the tall pieces in the gaps between the heads and let the person lean WITH the sway, not against it. The framing probe
+  tracks people, gauges and cards, not every prop: buildings over a face are only seen by looking.
+- **Desk with two people and an instrument in the middle:** instrument radius up to 0.25, people at +-0.5, camera at 4.2 m with fov 40.

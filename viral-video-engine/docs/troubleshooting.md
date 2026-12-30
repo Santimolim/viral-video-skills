@@ -54,3 +54,5 @@ it away. To find the offending mesh, render the frame as a still and bisect by h
 | candles stand lit in the gaps but not in front of people | flame points are drawn (order 900) before the people cards (1000+) | `candleField(…, { order: 1600 })` |
 | faint words of an old sign on a wall | a texture cache key without one of its options | add the option to the `ctex` key |
 | a bubble flashes and nobody can read it | `out()` shrinks it 6 frames before an already short setup ends | pass `hard = true`, cut a few frames earlier, or share one label across the cut |
+| a large black rectangle in one shot, the rest is fine | a NaN vertex colour or position: a negative base in `**` / `Math.pow`, often from a curve that overshoots 0 | clamp with `Math.max(0, x)` before the power; look at the last function you repainted first |
+| a prop jumps to the other side in one frame | its side comes from `Math.sign()` of something that oscillates | use a fixed side |

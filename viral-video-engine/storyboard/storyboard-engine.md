@@ -56,3 +56,8 @@ Full prop lists: `development/architecture.md` §Kit API.
 - Same set = same component + same props family (sun position, ground line) so cuts between them feel like one world.
 - Concept colour never changes meaning. Characters keep facing direction across a cut unless the story turns them.
 - A number shown once keeps its chip style for the rest of the video.
+
+## Pace budget (measured on the same audio, 2026-12-29)
+The favourite science reel runs 98 s with 9 hard cuts and 4 sets; ours on the same voice had 36 cuts. Retention was not measured, but the many-cut version leaves big
+moments no room. Default for science and "what if" topics: **10 to 18 cuts per 100 s, a set stays 8 s or more and changes state inside the shot** (light, gauge,
+line growing) instead of cutting. Keep more cuts for lists, rankings and music videos. Name the parts of every diagram with a small label.
